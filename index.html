@@ -472,7 +472,7 @@
     rearDoor: true,
     showReg3D: false,
     showPax: false, // Clean architectural studio look by default!
-    spinProps: true,
+    spinProps: false,
     selectedId: null,
     panelTab: 'interior',
     mode: 'photoreal',
@@ -1731,7 +1731,8 @@
     }
   }
 
-  function rebuildScene() {
+  let needs3DFrame = true;
+  function rebuildScene() { needs3DFrame = true;
     sceneMeshes = []; pickBoxes = []; propMeshes = [];
     currentLayout = computeLayout();
     currentSenses = computeSenses();
@@ -2120,7 +2121,7 @@
   let lastVP = M4.ident(), hoveredId = null, propPhase = 0;
 
   function syncPeelUI() { const ps=document.getElementById('peel-slider'), pv=document.getElementById('peel-val'); if(ps) ps.value = state.peel; if(pv) pv.textContent = `${state.peel}%`; }
-  function setCameraPreset(p) {
+  function setCameraPreset(p) { needs3DFrame = true;
     state.camPreset = p;
     if (p === 'cutaway')  { cam.tYaw=-2.26; cam.tPitch=0.32; cam.tDist=38; cam.tTarget=[0,6.8,0]; if(state.peel<40){state.peel=76;syncPeelUI();} }
     else if (p === 'walkin') { cam.tYaw=0.04; cam.tPitch=0.04; cam.tDist=11.5; cam.tTarget=[-1.5,7.1,0]; if(state.peel<60){state.peel=72;syncPeelUI();} }
@@ -2222,7 +2223,13 @@
 
   function frame() {
     if (state.mode !== '3d') { requestAnimationFrame(frame); return; }
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const sm = document.getElementById('share-modal');
+    if (sm && !sm.classList.contains('hidden')) { requestAnimationFrame(frame); return; }
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const cw = Math.max(1, Math.floor(canvas.clientWidth * dpr)), ch = Math.max(1, Math.floor(canvas.clientHeight * dpr));
+    const camMoving = Math.abs(cam.tYaw - cam.yaw) > 0.0006 || Math.abs(cam.tPitch - cam.pitch) > 0.0006 || Math.abs(cam.tDist - cam.dist) > 0.002 || Math.abs(cam.tTarget[0]-cam.target[0])+Math.abs(cam.tTarget[1]-cam.target[1])+Math.abs(cam.tTarget[2]-cam.target[2]) > 0.002;
+    if (!needs3DFrame && !camMoving && !state.spinProps && canvas.width === cw && canvas.height === ch) { requestAnimationFrame(frame); return; }
+    needs3DFrame = false;
     const w = Math.max(1, Math.floor(canvas.clientWidth * dpr)), h = Math.max(1, Math.floor(canvas.clientHeight * dpr));
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
 
