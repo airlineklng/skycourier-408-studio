@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Cessna 408 SkyCourier — Interactive Bespoke Studio</title>
-  <meta name="description" content="Interactive Cessna 408 SkyCourier 9-Pax Executive & FAA-Certified 408C Combi Photorealistic + 3D Configurator with real 238×74×71 inch cabin dimensions." />
+  <meta name="description" content="Interactive Cessna 408 SkyCourier 9-Pax Executive & FAA-Certified 408C Combi Photorealistic + 3D Configurator with official 280×74×71 inch (23'4&quot;) boxy cabin dimensions." />
   <meta property="og:title" content="Cessna 408 SkyCourier — Interactive Photoreal & 3D Configurator" />
-  <meta property="og:description" content="Customize interior leather, wood veneer, carpet, suede walls, pleated shades, LED coves, exterior livery, tail N-number, 5 lavatories & STCs in real 238×74×71 inch 408 scale." />
+  <meta property="og:description" content="Customize interior leather, wood veneer, carpet, suede walls, pleated shades, LED coves, exterior livery, tail N-number, 5 lavatories & STCs in official 280×74×71 inch boxy 408 scale." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://airlineklng.github.io/skycourier-408-studio/og-preview.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -193,7 +193,7 @@
       <div id="stage-3d" class="hidden relative w-full h-[38dvh] lg:h-auto lg:flex-1 min-h-0 bg-[#070b14]">
         <canvas id="gl" class="w-full h-full block"></canvas>
         <div class="absolute bottom-2 left-2 z-10 glass border border-[var(--border,#24324a)] rounded-xl px-2.5 py-1 text-[10px] text-[var(--muted-foreground,#94a3b8)] pointer-events-none">
-          True Scale 238"×74"×71" · Drag orbit · Pinch/Scroll zoom
+          True Scale 280"×74"×71" (23'4" Box) · Drag orbit · Pinch/Scroll zoom
         </div>
       </div>
 
@@ -276,7 +276,7 @@
   // ============================================================================
   // A. EMBEDDED 12 PHOTOREAL RENDERS + 36 OPAQUE RGB MATERIAL MASKS
   // ============================================================================
-  const SHOTS = {"exec_cutaway":{"id":"exec_cutaway","title":"3/4 Cutaway","sub":"19'10\" \u00d7 6'2\" \u00d7 5'11\" flat-floor cabin \u00b7 9-Pax VIP + shrouded aft lav","kind":"exterior","src":"assets/shots/exec_cutaway.webp","thumb":"assets/thumbs/exec_cutaway.webp","maskA":"assets/masks/exec_cutaway_A.webp","maskB":"assets/masks/exec_cutaway_B.webp","maskC":"assets/masks/exec_cutaway_C.webp"},"exec_walkin":{"id":"exec_walkin","title":"Cabin Walk-In","sub":"74\" wide \u00d7 71\" stand-up flat floor \u00b7 26\" aisle \u00b7 club-4 & divan","kind":"interior","src":"assets/shots/exec_walkin.webp","thumb":"assets/thumbs/exec_walkin.webp","maskA":"assets/masks/exec_walkin_A.webp","maskB":"assets/masks/exec_walkin_B.webp","maskC":"assets/masks/exec_walkin_C.webp"},"exec_night":{"id":"exec_night","title":"Night FL250","sub":"2700K LED cove lighting \u00b7 acoustic-isolated cabin at 25,000 ft","kind":"interior","src":"assets/shots/exec_night.webp","thumb":"assets/thumbs/exec_night.webp","maskA":"assets/masks/exec_night_A.webp","maskB":"assets/masks/exec_night_B.webp","maskC":"assets/masks/exec_night_C.webp"},"exec_doubleclub":{"id":"exec_doubleclub","title":"Double Club-4","sub":"44\" facing club pitch \u00b7 dual walnut tables \u00b7 9 VIP seats","kind":"interior","src":"assets/shots/exec_doubleclub.webp","thumb":"assets/thumbs/exec_doubleclub.webp","maskA":"assets/masks/exec_doubleclub_A.webp","maskB":"assets/masks/exec_doubleclub_B.webp","maskC":"assets/masks/exec_doubleclub_C.webp"},"exec_allaisle":{"id":"exec_allaisle","title":"1+1 All-Aisle","sub":"30\" wide center aisle \u00b7 9 individual executive seats","kind":"interior","src":"assets/shots/exec_allaisle.webp","thumb":"assets/thumbs/exec_allaisle.webp","maskA":"assets/masks/exec_allaisle_A.webp","maskB":"assets/masks/exec_allaisle_B.webp","maskC":"assets/masks/exec_allaisle_C.webp"},"sunset_exterior":{"id":"sunset_exterior","title":"Sunset Ramp","sub":"34\" rear-left airstair inside 87\"\u00d769\" cargo door \u00b7 twin PT6A-65SCs","kind":"exterior","src":"assets/shots/sunset_exterior.webp","thumb":"assets/thumbs/sunset_exterior.webp","maskA":"assets/masks/sunset_exterior_A.webp","maskB":"assets/masks/sunset_exterior_B.webp","maskC":"assets/masks/sunset_exterior_C.webp"},"combi_cutaway":{"id":"combi_cutaway","title":"408C Cutaway","sub":"FAA-certified Textron 408C \u00b7 9 utility seats + 2\u00d7 LD3 cargo","kind":"exterior","src":"assets/shots/combi_cutaway.webp","thumb":"assets/thumbs/combi_cutaway.webp","maskA":"assets/masks/combi_cutaway_A.webp","maskB":"assets/masks/combi_cutaway_B.webp","maskC":"assets/masks/combi_cutaway_C.webp"},"combi_interior":{"id":"combi_interior","title":"408C Cabin","sub":"31\" quick-release utility seating + 9G cargo bulkhead","kind":"interior","src":"assets/shots/combi_interior.webp","thumb":"assets/thumbs/combi_interior.webp","maskA":"assets/masks/combi_interior_A.webp","maskB":"assets/masks/combi_interior_B.webp","maskC":"assets/masks/combi_interior_C.webp"},"lav_vacuum":{"id":"lav_vacuum","title":"Lav 5 \u00b7 Vacuum","sub":"Full 74\" width shrouded stainless vacuum suite & LED mirror (+245 lb)","kind":"lav","src":"assets/shots/lav_vacuum.webp","thumb":"assets/thumbs/lav_vacuum.webp","maskA":"assets/masks/lav_vacuum_A.webp","maskB":"assets/masks/lav_vacuum_B.webp","maskC":"assets/masks/lav_vacuum_C.webp"},"lav_chemical":{"id":"lav_chemical","title":"Lav 4 \u00b7 Chemical","sub":"36\" half-width enclosed aviation recirculating chemical stall (+115 lb)","kind":"lav","src":"assets/shots/lav_chemical.webp","thumb":"assets/thumbs/lav_chemical.webp","maskA":"assets/masks/lav_chemical_A.webp","maskB":"assets/masks/lav_chemical_B.webp","maskC":"assets/masks/lav_chemical_C.webp"},"lav_qcpod":{"id":"lav_qcpod","title":"Lav 3 \u00b7 QC Pod","sub":"15-min removable seat-track composite pod (+85 lb)","kind":"lav","src":"assets/shots/lav_qcpod.webp","thumb":"assets/thumbs/lav_qcpod.webp","maskA":"assets/masks/lav_qcpod_A.webp","maskB":"assets/masks/lav_qcpod_B.webp","maskC":"assets/masks/lav_qcpod_C.webp"},"lav_belted":{"id":"lav_belted","title":"Lav 2 \u00b7 Belted","sub":"Belted flushing leather seat behind acoustic curtain (+38 lb)","kind":"lav","src":"assets/shots/lav_belted.webp","thumb":"assets/thumbs/lav_belted.webp","maskA":"assets/masks/lav_belted_A.webp","maskB":"assets/masks/lav_belted_B.webp","maskC":"assets/masks/lav_belted_C.webp"}};
+  const SHOTS = {"exec_cutaway":{"id":"exec_cutaway","title":"3/4 Cutaway","sub":"True boxy 23'4\" \u00d7 6'2\" \u00d7 5'11\" cabin (850 ft\u00b3) \u00b7 9-Pax VIP + shrouded aft lav","kind":"exterior","src":"assets/shots/exec_cutaway.webp","thumb":"assets/thumbs/exec_cutaway.webp","maskA":"assets/masks/exec_cutaway_A.webp","maskB":"assets/masks/exec_cutaway_B.webp","maskC":"assets/masks/exec_cutaway_C.webp"},"exec_walkin":{"id":"exec_walkin","title":"Cabin Walk-In","sub":"Flat-walled 74\" W \u00d7 71\" H \u00d7 280\" L boxy deck \u00b7 Club-4 + 3-place divan","kind":"interior","src":"assets/shots/exec_walkin.webp","thumb":"assets/thumbs/exec_walkin.webp","maskA":"assets/masks/exec_walkin_A.webp","maskB":"assets/masks/exec_walkin_B.webp","maskC":"assets/masks/exec_walkin_C.webp"},"exec_night":{"id":"exec_night","title":"Night FL250","sub":"Boxy square-loft cabin at FL250 \u00b7 2700K corner-cove LEDs \u00b7 O\u2082 above 12.5k ft","kind":"interior","src":"assets/shots/exec_night.webp","thumb":"assets/thumbs/exec_night.webp","maskA":"assets/masks/exec_night_A.webp","maskB":"assets/masks/exec_night_B.webp","maskC":"assets/masks/exec_night_C.webp"},"exec_doubleclub":{"id":"exec_doubleclub","title":"Double Club-4","sub":"44\" facing club pitch inside 23'4\" flat-wall cabin \u00b7 dual walnut tables","kind":"interior","src":"assets/shots/exec_doubleclub.webp","thumb":"assets/thumbs/exec_doubleclub.webp","maskA":"assets/masks/exec_doubleclub_A.webp","maskB":"assets/masks/exec_doubleclub_B.webp","maskC":"assets/masks/exec_doubleclub_C.webp"},"exec_allaisle":{"id":"exec_allaisle","title":"1+1 All-Aisle","sub":"30\" wide straight flat aisle \u00b7 9 individual VIP seats on Brownline tracks","kind":"interior","src":"assets/shots/exec_allaisle.webp","thumb":"assets/thumbs/exec_allaisle.webp","maskA":"assets/masks/exec_allaisle_A.webp","maskB":"assets/masks/exec_allaisle_B.webp","maskC":"assets/masks/exec_allaisle_C.webp"},"sunset_exterior":{"id":"sunset_exterior","title":"Sunset Ramp","sub":"Slab-sided 55'1\" airframe \u00b7 87\"\u00d769\" cargo door w/ rear airstair \u00b7 twin PT6A-65SC","kind":"exterior","src":"assets/shots/sunset_exterior.webp","thumb":"assets/thumbs/sunset_exterior.webp","maskA":"assets/masks/sunset_exterior_A.webp","maskB":"assets/masks/sunset_exterior_B.webp","maskC":"assets/masks/sunset_exterior_C.webp"},"combi_cutaway":{"id":"combi_cutaway","title":"408C Cutaway","sub":"FAA-certified Textron 408C \u00b7 9 utility seats + 9G barrier + 2\u00d7 LD3 cargo","kind":"exterior","src":"assets/shots/combi_cutaway.webp","thumb":"assets/thumbs/combi_cutaway.webp","maskA":"assets/masks/combi_cutaway_A.webp","maskB":"assets/masks/combi_cutaway_B.webp","maskC":"assets/masks/combi_cutaway_C.webp"},"combi_interior":{"id":"combi_interior","title":"408C Cabin","sub":"32\" quick-release utility seating + 160\" aft cargo bay (up to 2\u00d7 LD3)","kind":"interior","src":"assets/shots/combi_interior.webp","thumb":"assets/thumbs/combi_interior.webp","maskA":"assets/masks/combi_interior_A.webp","maskB":"assets/masks/combi_interior_B.webp","maskC":"assets/masks/combi_interior_C.webp"},"lav_vacuum":{"id":"lav_vacuum","title":"Lav 5 \u00b7 Vacuum","sub":"Full 74\" width shrouded stainless vacuum suite & LED mirror (+245 lb)","kind":"lav","src":"assets/shots/lav_vacuum.webp","thumb":"assets/thumbs/lav_vacuum.webp","maskA":"assets/masks/lav_vacuum_A.webp","maskB":"assets/masks/lav_vacuum_B.webp","maskC":"assets/masks/lav_vacuum_C.webp"},"lav_chemical":{"id":"lav_chemical","title":"Lav 4 \u00b7 Chemical","sub":"36\" half-width enclosed aviation recirculating chemical stall (+125 lb)","kind":"lav","src":"assets/shots/lav_chemical.webp","thumb":"assets/thumbs/lav_chemical.webp","maskA":"assets/masks/lav_chemical_A.webp","maskB":"assets/masks/lav_chemical_B.webp","maskC":"assets/masks/lav_chemical_C.webp"},"lav_qcpod":{"id":"lav_qcpod","title":"Lav 3 \u00b7 QC Pod","sub":"15-min removable Brownline seat-track composite pod (+95 lb)","kind":"lav","src":"assets/shots/lav_qcpod.webp","thumb":"assets/thumbs/lav_qcpod.webp","maskA":"assets/masks/lav_qcpod_A.webp","maskB":"assets/masks/lav_qcpod_B.webp","maskC":"assets/masks/lav_qcpod_C.webp"},"lav_belted":{"id":"lav_belted","title":"Lav 2 \u00b7 Belted","sub":"Belted flushing leather seat behind acoustic curtain (+45 lb)","kind":"lav","src":"assets/shots/lav_belted.webp","thumb":"assets/thumbs/lav_belted.webp","maskA":"assets/masks/lav_belted_A.webp","maskB":"assets/masks/lav_belted_B.webp","maskC":"assets/masks/lav_belted_C.webp"}};
 
   // ============================================================================
   // B. FULL-SPECTRUM LUXURY PALETTES & CURATED DESIGNER THEMES
@@ -1536,22 +1536,22 @@
 
   function makeC408Nose() {
     const st = [
-      [25.7, 5.84, 0.10, 0.10, 2.0],[25.2, 5.87, 0.92, 1.02, 2.1],[24.0, 5.94, 1.62, 1.88, 2.3],
-      [22.0, 6.08, 2.12, 2.60, 2.6],[19.5, 6.30, 2.40, 3.05, 3.0],[17.6, 6.62, 2.72, 3.24, 3.5],
-      [15.4, 7.12, 3.16, 3.36, 4.2],[12.0, 7.18, 3.28, 3.40, 4.8]
+      [25.7, 5.84, 0.10, 0.10, 2.0],[25.2, 5.87, 0.92, 1.02, 2.2],[24.0, 5.94, 1.62, 1.88, 2.6],
+      [22.0, 6.08, 2.12, 2.60, 3.2],[19.5, 6.30, 2.45, 3.12, 4.2],[17.6, 6.62, 2.82, 3.30, 5.8],
+      [15.4, 7.12, 3.22, 3.38, 7.8],[12.0, 7.18, 3.28, 3.40, 9.0]
     ];
     return makeLoft(st.map(s => superRing(s[0], s[1], s[2], s[3], s[4], 48)), true, false, 1, 1);
   }
   function makeC408Tailcone() {
     const st = [
-      [-11.7, 7.18, 3.28, 3.40, 4.8],[-13.8, 7.34, 2.98, 3.14, 4.1],[-16.8, 7.60, 2.48, 2.58, 3.3],
-      [-20.4, 7.90, 1.80, 1.82, 2.6],[-24.0, 8.20, 1.08, 1.04, 2.2],[-26.8, 8.40, 0.44, 0.42, 2.0]
+      [-11.7, 7.18, 3.28, 3.40, 9.0],[-13.8, 7.34, 2.98, 3.14, 6.8],[-16.8, 7.60, 2.48, 2.58, 4.8],
+      [-20.4, 7.90, 1.80, 1.82, 3.2],[-24.0, 8.20, 1.08, 1.04, 2.4],[-26.8, 8.40, 0.44, 0.42, 2.0]
     ];
     return makeLoft(st.map(s => superRing(s[0], s[1], s[2], s[3], s[4], 48)), false, true, 1, 1);
   }
   function makeC408CabinShell() {
     const xs = [12.0, 9.0, 6.0, 3.0, 0.0, -3.0, -6.0, -9.0, -11.7];
-    return makeLoft(xs.map(x => superRing(x, 7.18, 3.28, 3.40, 4.8, 48)), false, false, 1, 1);
+    return makeLoft(xs.map(x => superRing(x, 7.18, 3.28, 3.40, 9.0, 48)), false, false, 1, 1);
   }
   function makeWingBoxFairing() {
     const st = [[8.2,10.32,0.14,0.90,2.2],[6.2,10.58,0.48,2.35,2.8],[3.5,10.82,0.72,3.10,3.4],[-1.5,10.80,0.70,3.10,3.4],[-4.8,10.56,0.46,2.40,2.8],[-7.2,10.30,0.12,0.95,2.2]];
@@ -2059,7 +2059,10 @@
           addMesh(GEO.cyl,  [cx, FLOOR_Y + 3.25, cz + 2.55], [0.08, 0.55, 0.08], null, C_CHROME, { pickId: it.id, metal: 0.94, rough: 0.10, group: 'Lavatory' });
           addMesh(GEO.rbox, [cx, FLOOR_Y + 4.35, cz + 2.86], [lx * 0.78, 2.26, 0.06], null, [1.0, 0.90, 0.66, 1], { pickId: it.id, emissive: 0.88, group: 'Lavatory' });
           addMesh(GEO.rbox, [cx, FLOOR_Y + 4.35, cz + 2.80], [lx * 0.72, 2.14, 0.08], null, [.86,.94,1.0,1], { pickId: it.id, metal: 0.94, rough: 0.04, clearcoat: 1.0, group: 'Lavatory' });
-          addMesh(GEO.toiletBowl, [cx, FLOOR_Y + 0.95, cz - 1.75], [1.55, 1.62, 1.62], null, C_PORC, { pickId: it.id, rough: 0.08, clearcoat: 1.0, group: 'Lavatory' });
+          // Shrouded aviation vacuum toilet cabinet (burl walnut shroud + hinged quilted leather lid + recessed stainless bowl — zero house toilet!)
+          addMesh(GEO.rbox, [cx, FLOOR_Y + 0.85, cz - 1.78], [1.75, 1.62, 1.88], null, C_WALNUT, { tex: TEX.walnut, pickId: it.id, rough: 0.18, clearcoat: 0.88, group: 'Lavatory' });
+          addMesh(GEO.rbox, [cx, FLOOR_Y + 1.72, cz - 1.78], [1.78, 0.16, 1.92], null, C_LEATH, { tex: TEX.leather, pickId: it.id, rough: 0.42, bump: 0.5, group: 'Lavatory' });
+          addMesh(GEO.cyl,  [cx, FLOOR_Y + 1.68, cz - 1.78], [1.05, 0.08, 1.15], null, C_CHROME, { pickId: it.id, metal: 0.92, rough: 0.14, group: 'Lavatory' });
           // Glossy Burl Walnut Pocket-Door Partition (solid & realistic — peels cleanly with cutaway slider!)
           const fS = lay.execPreset === 'aftdoor' ? cx - lx * 0.48 : cx + lx * 0.48;
           addMesh(GEO.box, [fS, FLOOR_Y + lh * 0.5, -1.95], [0.14, lh, 1.9], null, C_WALNUT, { tex: TEX.walnut, clipGroup: 'hull', pickId: it.id, rough: 0.16, clearcoat: 0.9, group: 'Lavatory' });
@@ -2761,29 +2764,30 @@
     let out = '';
 
     if (k === 'sunset_exterior') {
-      out += renderRegBadge(686, 372, 18, 2.2, -10, reg, c, state.regStyle);
+      // Blank white boxy aft fuselage side on new skycourier_boxy_sunset_ramp!
+      out += renderRegBadge(722, 360, 21, -2.5, -10, reg, c, state.regStyle);
       if (state.hw3D.starlink) {
-        out += `<g opacity="0.96"><ellipse cx="458" cy="286" rx="46" ry="7" fill="rgba(10,14,22,0.45)"/><path d="M412,286 Q456,269 505,283 Q485,289 412,286 Z" fill="${c.hull}" stroke="rgba(15,23,42,0.45)" stroke-width="1.1"/></g>`;
+        out += `<g opacity="0.96"><ellipse cx="545" cy="304" rx="44" ry="6.5" fill="rgba(10,14,22,0.45)"/><path d="M501,304 Q545,288 590,301 Q568,308 501,304 Z" fill="${c.hull}" stroke="rgba(15,23,42,0.45)" stroke-width="1.1"/></g>`;
       }
       if (state.showDims) {
         out += `
           <g font-family="monospace" font-size="13" font-weight="700">
-            <line x1="172" y1="452" x2="950" y2="452" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="6 4"/><rect x="462" y="438" width="192" height="24" rx="6" fill="rgba(8,12,20,0.90)" stroke="#38bdf8" stroke-width="1.5"/><text x="558" y="454" text-anchor="middle" fill="#38bdf8">LENGTH 54'10" (16.71m)</text>
-            <line x1="454" y1="304" x2="454" y2="438" stroke="#38bdf8" stroke-width="1.8"/><rect x="326" y="322" width="122" height="22" rx="5" fill="rgba(8,12,20,0.90)" stroke="#38bdf8" stroke-width="1.5"/><text x="387" y="337" text-anchor="middle" fill="#38bdf8">DOOR 87"×69"</text>
-            <line x1="948" y1="68" x2="948" y2="420" stroke="#38bdf8" stroke-width="1.8"/><rect x="812" y="190" width="132" height="22" rx="5" fill="rgba(8,12,20,0.90)" stroke="#38bdf8" stroke-width="1.5"/><text x="878" y="205" text-anchor="middle" fill="#38bdf8">TAIL 20'8" HIGH</text>
+            <line x1="255" y1="485" x2="935" y2="485" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="6 4"/><rect x="495" y="471" width="194" height="24" rx="6" fill="rgba(8,12,20,0.92)" stroke="#38bdf8" stroke-width="1.5"/><text x="592" y="487" text-anchor="middle" fill="#38bdf8">LENGTH 55'1" (16.80m)</text>
+            <line x1="556" y1="318" x2="556" y2="452" stroke="#38bdf8" stroke-width="1.8"/><rect x="424" y="340" width="126" height="22" rx="5" fill="rgba(8,12,20,0.92)" stroke="#38bdf8" stroke-width="1.5"/><text x="487" y="355" text-anchor="middle" fill="#38bdf8">DOOR 87"×69"</text>
+            <line x1="978" y1="62" x2="978" y2="420" stroke="#38bdf8" stroke-width="1.8"/><rect x="836" y="196" width="136" height="22" rx="5" fill="rgba(8,12,20,0.92)" stroke="#38bdf8" stroke-width="1.5"/><text x="904" y="211" text-anchor="middle" fill="#38bdf8">TAIL 20'8" HIGH</text>
           </g>`;
       }
     } else if (k === 'exec_cutaway') {
-      // Exact aft tailcone registration spot on the new 8K aero cutaway!
-      out += renderRegBadge(874, 272, 19, 3.2, -12, reg, c, state.regStyle);
+      // Blank white boxy aft tailcone on new skycourier_boxy_cutaway_exec!
+      out += renderRegBadge(822, 338, 21, 1.5, -10, reg, c, state.regStyle);
       if (state.hw3D.starlink) {
-        out += `<g opacity="0.95"><path d="M726,238 Q766,225 808,237 Q768,244 726,238 Z" fill="${c.hull}" stroke="rgba(15,23,42,0.45)" stroke-width="1.1"/></g>`;
+        out += `<g opacity="0.95"><path d="M748,284 Q788,272 830,284 Q790,291 748,284 Z" fill="${c.hull}" stroke="rgba(15,23,42,0.45)" stroke-width="1.1"/></g>`;
       }
       if (state.showDims) {
         out += `
           <g font-family="monospace" font-size="13" font-weight="700">
-            <line x1="406" y1="224" x2="778" y2="224" stroke="#38bdf8" stroke-width="1.8"/><rect x="495" y="210" width="194" height="24" rx="6" fill="rgba(8,12,20,0.92)" stroke="#38bdf8" stroke-width="1.5"/><text x="592" y="226" text-anchor="middle" fill="#38bdf8">CABIN 19'10" (238 in)</text>
-            <line x1="395" y1="265" x2="395" y2="412" stroke="#38bdf8" stroke-width="1.8"/><rect x="235" y="325" width="152" height="24" rx="6" fill="rgba(8,12,20,0.92)" stroke="#38bdf8" stroke-width="1.5"/><text x="311" y="341" text-anchor="middle" fill="#38bdf8">HEIGHT 5'11" (71")</text>
+            <line x1="376" y1="276" x2="740" y2="276" stroke="#38bdf8" stroke-width="1.8"/><rect x="462" y="262" width="194" height="24" rx="6" fill="rgba(8,12,20,0.92)" stroke="#38bdf8" stroke-width="1.5"/><text x="559" y="278" text-anchor="middle" fill="#38bdf8">CABIN 23'4" (280 in)</text>
+            <line x1="364" y1="292" x2="364" y2="418" stroke="#38bdf8" stroke-width="1.8"/><rect x="204" y="344" width="154" height="24" rx="6" fill="rgba(8,12,20,0.92)" stroke="#38bdf8" stroke-width="1.5"/><text x="281" y="360" text-anchor="middle" fill="#38bdf8">HEIGHT 5'11" (71")</text>
           </g>`;
       }
     } else if (k === 'combi_cutaway') {
@@ -2794,30 +2798,30 @@
       if (state.showDims) {
         out += `
           <g font-family="monospace" font-size="13" font-weight="700">
-            <line x1="205" y1="230" x2="640" y2="275" stroke="#38bdf8" stroke-width="1.8"/><rect x="330" y="222" width="194" height="24" rx="6" fill="rgba(8,12,20,0.92)" stroke="#38bdf8" stroke-width="1.5"/><text x="427" y="238" text-anchor="middle" fill="#38bdf8">CABIN 19'10" (238 in)</text>
+            <line x1="205" y1="230" x2="640" y2="275" stroke="#38bdf8" stroke-width="1.8"/><rect x="330" y="222" width="194" height="24" rx="6" fill="rgba(8,12,20,0.92)" stroke="#38bdf8" stroke-width="1.5"/><text x="427" y="238" text-anchor="middle" fill="#38bdf8">CABIN 23'4" (280 in)</text>
           </g>`;
       }
     } else if (SHOTS[k].kind === 'interior') {
       if (state.showDims) {
         const aisleW = state.variant === 'combi' ? '18" Aisle (1+2)' : (state.execPreset === 'allaisle' ? '30" Aisle (1+1)' : '26" Flat Aisle');
-        const pitchTxt = state.variant === 'combi' ? '31" Utility Pitch' : '44" Facing Club Pitch';
+        const pitchTxt = state.variant === 'combi' ? '32" Utility Pitch' : '44" Facing Club Pitch';
         out += `
           <g font-family="monospace" font-size="13" font-weight="700">
-            <line x1="90" y1="220" x2="1030" y2="220" stroke="#38bdf8" stroke-width="2" stroke-dasharray="7 4"/>
-            <line x1="90" y1="205" x2="90" y2="235" stroke="#38bdf8" stroke-width="2"/><line x1="1030" y1="205" x2="1030" y2="235" stroke="#38bdf8" stroke-width="2"/>
-            <rect x="438" y="204" width="244" height="28" rx="7" fill="rgba(8,12,20,0.92)" stroke="#38bdf8" stroke-width="1.5"/>
-            <text x="560" y="222" text-anchor="middle" fill="#38bdf8">CABIN WIDTH 6'2" (74 in)</text>
-            <line x1="560" y1="62" x2="560" y2="595" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="6 4" opacity="0.8"/>
-            <rect x="440" y="84" width="240" height="26" rx="7" fill="rgba(8,12,20,0.92)" stroke="#38bdf8" stroke-width="1.5"/>
-            <text x="560" y="101" text-anchor="middle" fill="#38bdf8">FLAT FLOOR HEIGHT 5'11" (71")</text>
+            <line x1="78" y1="215" x2="1042" y2="215" stroke="#38bdf8" stroke-width="2" stroke-dasharray="7 4"/>
+            <line x1="78" y1="200" x2="78" y2="230" stroke="#38bdf8" stroke-width="2"/><line x1="1042" y1="200" x2="1042" y2="230" stroke="#38bdf8" stroke-width="2"/>
+            <rect x="422" y="199" width="276" height="28" rx="7" fill="rgba(8,12,20,0.92)" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="560" y="217" text-anchor="middle" fill="#38bdf8">FLAT-WALL WIDTH 6'2" (74 in)</text>
+            <line x1="560" y1="42" x2="560" y2="598" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="6 4" opacity="0.8"/>
+            <rect x="436" y="76" width="248" height="26" rx="7" fill="rgba(8,12,20,0.92)" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="560" y="93" text-anchor="middle" fill="#38bdf8">FLAT CEILING HEIGHT 5'11" (71")</text>
             <line x1="410" y1="548" x2="660" y2="548" stroke="#22c55e" stroke-width="2"/>
             <line x1="410" y1="536" x2="410" y2="560" stroke="#22c55e" stroke-width="2"/><line x1="660" y1="536" x2="660" y2="560" stroke="#22c55e" stroke-width="2"/>
             <rect x="442" y="560" width="186" height="26" rx="7" fill="rgba(8,12,20,0.92)" stroke="#22c55e" stroke-width="1.5"/>
             <text x="535" y="577" text-anchor="middle" fill="#22c55e">${aisleW}</text>
-            <rect x="116" y="340" width="194" height="25" rx="6" fill="rgba(8,12,20,0.92)" stroke="#f59e0b" stroke-width="1.5"/>
-            <text x="213" y="357" text-anchor="middle" fill="#f59e0b">${pitchTxt}</text>
-            <rect x="786" y="340" width="236" height="25" rx="6" fill="rgba(8,12,20,0.92)" stroke="#38bdf8" stroke-width="1.5"/>
-            <text x="904" y="357" text-anchor="middle" fill="#38bdf8">DECK LENGTH 19'10" (628 ft³)</text>
+            <rect x="108" y="340" width="194" height="25" rx="6" fill="rgba(8,12,20,0.92)" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="205" y="357" text-anchor="middle" fill="#f59e0b">${pitchTxt}</text>
+            <rect x="782" y="340" width="246" height="25" rx="6" fill="rgba(8,12,20,0.92)" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="905" y="357" text-anchor="middle" fill="#38bdf8">CABIN 23'4" / 280" (850 ft³)</text>
           </g>`;
       }
     } else if (SHOTS[k].kind === 'lav' && state.showDims) {
@@ -2963,114 +2967,131 @@
     const c = state.colors;
     const isExec = state.variant === 'executive';
     const lav = state.toilet;
-    // EXACT PROPORTIONAL TOP-DOWN CABIN (238 in long = 238px, 74 in wide = 74px!)
+    // EXACT 1:1 PROPORTIONAL TOP-DOWN CESSNA 408 CABIN (280 in = 280px long, 74 in = 74px wide; deck x=80..360, y=22..96!)
     let seats = '';
     if (!isExec) {
-      // FAA 408C Combi: Forward 9 utility seats (3 rows × 31" pitch, 1+2) + 9G Barrier + 2× LD3 Containers (61.5"×60.4")
+      // FAA-Certified 408C Combi: 9 forward seats (3 rows × 32" pitch, 1+2) + movable 9G barrier + 160" aft cargo bay (2× LD3: 61.5"×60.4")
       [88, 120, 152].forEach(x => {
-        seats += `<rect x="${x}" y="22" width="21" height="19" rx="3" fill="${c.leather}" stroke="#fff" stroke-opacity="0.4"/>`;
-        seats += `<rect x="${x}" y="53" width="21" height="19" rx="3" fill="${c.leather}" stroke="#fff" stroke-opacity="0.4"/>`;
-        seats += `<rect x="${x}" y="73" width="21" height="19" rx="3" fill="${c.leather}" stroke="#fff" stroke-opacity="0.4"/>`;
+        seats += `<rect x="${x}" y="25" width="21" height="19" rx="3" fill="${c.leather}" stroke="#fff" stroke-opacity="0.45"/>`;
+        seats += `<rect x="${x}" y="55" width="21" height="19" rx="3" fill="${c.leather}" stroke="#fff" stroke-opacity="0.45"/>`;
+        seats += `<rect x="${x}" y="75" width="21" height="19" rx="3" fill="${c.leather}" stroke="#fff" stroke-opacity="0.45"/>`;
       });
-      seats += `<line x1="184" y1="20" x2="184" y2="94" stroke="#f59e0b" stroke-width="2.5"/>`;
-      seats += `<rect x="190" y="24" width="60" height="66" rx="4" fill="#1b6b58" fill-opacity="0.72" stroke="#34d399"/><text x="220" y="59" text-anchor="middle" fill="#ecfdf5" font-size="8" font-weight="700">LD3 #1</text>`;
-      seats += `<rect x="254" y="24" width="54" height="66" rx="4" fill="#1b6b58" fill-opacity="0.72" stroke="#34d399"/><text x="281" y="59" text-anchor="middle" fill="#ecfdf5" font-size="8" font-weight="700">LD3 #2</text>`;
+      seats += `<line x1="186" y1="22" x2="186" y2="96" stroke="#f59e0b" stroke-width="2.5"/>`;
+      seats += `<text x="190" y="32" fill="#f59e0b" font-size="6" font-weight="800">9G</text>`;
+      seats += `<rect x="198" y="28" width="62" height="62" rx="3" fill="#1b6b58" fill-opacity="0.72" stroke="#34d399"/><text x="229" y="61" text-anchor="middle" fill="#ecfdf5" font-size="8" font-weight="700">LD3 #1</text>`;
+      seats += `<rect x="268" y="28" width="62" height="62" rx="3" fill="#1b6b58" fill-opacity="0.72" stroke="#34d399"/><text x="299" y="61" text-anchor="middle" fill="#ecfdf5" font-size="8" font-weight="700">LD3 #2</text>`;
     } else if (state.execPreset === 'doubleclub') {
-      [104, 152, 198, 246].forEach(x => {
-        seats += `<rect x="${x}" y="22" width="22" height="21" rx="4" fill="${c.leather}" stroke="#fff" stroke-opacity="0.45"/>`;
-        seats += `<rect x="${x}" y="71" width="22" height="21" rx="4" fill="${c.leather}" stroke="#fff" stroke-opacity="0.45"/>`;
+      // Double Club-4 (44" pitch) + Solo 9th seat + Fwd Galley inside full 280" deck!
+      seats += `<rect x="84" y="24" width="20" height="24" rx="3" fill="${c.wood}" stroke="#fff" stroke-opacity="0.4"/>`;
+      [112, 160, 214, 262].forEach(x => {
+        seats += `<rect x="${x}" y="24" width="22" height="21" rx="4" fill="${c.leather}" stroke="#fff" stroke-opacity="0.45"/>`;
+        seats += `<rect x="${x}" y="73" width="22" height="21" rx="4" fill="${c.leather}" stroke="#fff" stroke-opacity="0.45"/>`;
       });
-      seats += `<rect x="129" y="24" width="20" height="16" rx="2" fill="${c.wood}" stroke="#fff" stroke-opacity="0.35"/>`;
-      seats += `<rect x="129" y="74" width="20" height="16" rx="2" fill="${c.wood}" stroke="#fff" stroke-opacity="0.35"/>`;
-      seats += `<rect x="223" y="24" width="20" height="16" rx="2" fill="${c.wood}" stroke="#fff" stroke-opacity="0.35"/>`;
-      seats += `<rect x="223" y="74" width="20" height="16" rx="2" fill="${c.wood}" stroke="#fff" stroke-opacity="0.35"/>`;
+      seats += `<rect x="137" y="26" width="20" height="16" rx="2" fill="${c.wood}" stroke="#fff" stroke-opacity="0.35"/>`;
+      seats += `<rect x="137" y="76" width="20" height="16" rx="2" fill="${c.wood}" stroke="#fff" stroke-opacity="0.35"/>`;
+      seats += `<rect x="239" y="26" width="20" height="16" rx="2" fill="${c.wood}" stroke="#fff" stroke-opacity="0.35"/>`;
+      seats += `<rect x="239" y="76" width="20" height="16" rx="2" fill="${c.wood}" stroke="#fff" stroke-opacity="0.35"/>`;
+      seats += `<rect x="290" y="24" width="21" height="21" rx="4" fill="${c.leather}" stroke="#fff" stroke-opacity="0.45"/>`;
     } else if (state.execPreset === 'allaisle') {
-      [104, 138, 172, 206, 240].forEach((x, i) => {
-        seats += `<rect x="${x}" y="22" width="21" height="20" rx="4" fill="${c.leather}" stroke="#fff" stroke-opacity="0.45"/>`;
-        if (i < 4) seats += `<rect x="${x}" y="72" width="21" height="20" rx="4" fill="${c.leather}" stroke="#fff" stroke-opacity="0.45"/>`;
+      // 9 individual forward-facing 1+1 seats + 30" straight flat aisle!
+      seats += `<rect x="84" y="24" width="20" height="22" rx="3" fill="${c.wood}" stroke="#fff" stroke-opacity="0.4"/>`;
+      [114, 152, 190, 228, 266].forEach((x, i) => {
+        seats += `<rect x="${x}" y="24" width="22" height="20" rx="4" fill="${c.leather}" stroke="#fff" stroke-opacity="0.45"/>`;
+        if (i < 4) seats += `<rect x="${x}" y="74" width="22" height="20" rx="4" fill="${c.leather}" stroke="#fff" stroke-opacity="0.45"/>`;
       });
     } else {
-      // VIP Club-4 (44" pitch) + 3-Place Divan (68" long × 22" deep) + Galley (18")
-      seats += `<rect x="84" y="22" width="18" height="28" rx="3" fill="${c.wood}" stroke="#fff" stroke-opacity="0.4"/>`;
-      [108, 160].forEach(x => {
-        seats += `<rect x="${x}" y="22" width="23" height="21" rx="4" fill="${c.leather}" stroke="#fff" stroke-opacity="0.45"/>`;
-        seats += `<rect x="${x}" y="71" width="23" height="21" rx="4" fill="${c.leather}" stroke="#fff" stroke-opacity="0.45"/>`;
+      // VIP Lounge inside full 280" cabin: Fwd Galley (24") + Club-4 (44" pitch) + Club-2 + 3-Place Divan (74" long) + Aft Lav!
+      seats += `<rect x="84" y="24" width="22" height="26" rx="3" fill="${c.wood}" stroke="#fff" stroke-opacity="0.4"/>`;
+      [116, 170].forEach(x => {
+        seats += `<rect x="${x}" y="24" width="23" height="21" rx="4" fill="${c.leather}" stroke="#fff" stroke-opacity="0.45"/>`;
+        seats += `<rect x="${x}" y="73" width="23" height="21" rx="4" fill="${c.leather}" stroke="#fff" stroke-opacity="0.45"/>`;
       });
-      seats += `<rect x="134" y="24" width="23" height="16" rx="2" fill="${c.wood}" stroke="#fff" stroke-opacity="0.35"/>`;
-      seats += `<rect x="134" y="74" width="23" height="16" rx="2" fill="${c.wood}" stroke="#fff" stroke-opacity="0.35"/>`;
-      seats += `<rect x="196" y="71" width="70" height="22" rx="5" fill="${c.leather}" stroke="#fff" stroke-opacity="0.5"/>`;
-      seats += `<rect x="198" y="22" width="23" height="21" rx="4" fill="${c.leather}" stroke="#fff" stroke-opacity="0.45"/>`;
-      seats += `<rect x="234" y="22" width="23" height="21" rx="4" fill="${c.leather}" stroke="#fff" stroke-opacity="0.45"/>`;
+      seats += `<rect x="143" y="26" width="23" height="16" rx="2" fill="${c.wood}" stroke="#fff" stroke-opacity="0.35"/>`;
+      seats += `<rect x="143" y="76" width="23" height="16" rx="2" fill="${c.wood}" stroke="#fff" stroke-opacity="0.35"/>`;
+      seats += `<rect x="210" y="73" width="76" height="22" rx="4" fill="${c.leather}" stroke="#fff" stroke-opacity="0.5"/>`;
+      seats += `<rect x="212" y="24" width="23" height="21" rx="4" fill="${c.leather}" stroke="#fff" stroke-opacity="0.45"/>`;
+      seats += `<rect x="254" y="24" width="23" height="21" rx="4" fill="${c.leather}" stroke="#fff" stroke-opacity="0.45"/>`;
     }
 
     const lavBox = lav !== 'none'
-      ? `<g class="cursor-pointer" data-bp="lavatory"><rect x="278" y="21" width="38" height="${lav==='vacuum'?72:36}" rx="4" fill="${c.wood}" stroke="#38bdf8" stroke-width="1.3"/><circle cx="297" cy="39" r="6" fill="#e2e8f0"/><text x="297" y="${lav==='vacuum'?74:54}" text-anchor="middle" fill="#bae6fd" font-size="7" font-weight="800">LAV</text></g>`
-      : `<g class="cursor-pointer" data-bp="lavatory"><rect x="278" y="22" width="38" height="70" rx="4" fill="none" stroke="#475569" stroke-dasharray="3 2"/><text x="297" y="60" text-anchor="middle" fill="#64748b" font-size="7">BAG</text></g>`;
+      ? `<g class="cursor-pointer" data-bp="lavatory"><rect x="314" y="23" width="44" height="${lav==='vacuum'?72:36}" rx="3" fill="${c.wood}" stroke="#38bdf8" stroke-width="1.3"/><rect x="322" y="28" width="14" height="14" rx="2" fill="${c.leather}" stroke="#fff" stroke-opacity="0.45"/><text x="336" y="${lav==='vacuum'?74:54}" text-anchor="middle" fill="#bae6fd" font-size="7" font-weight="800">LAV</text></g>`
+      : `<g class="cursor-pointer" data-bp="lavatory"><rect x="314" y="24" width="44" height="70" rx="3" fill="none" stroke="#475569" stroke-dasharray="3 2"/><text x="336" y="61" text-anchor="middle" fill="#64748b" font-size="7">BAG</text></g>`;
 
     const bp = document.getElementById('cabin-blueprint-box');
     if (bp) bp.innerHTML = `
-      <svg viewBox="0 0 388 128" class="w-full block select-none">
-        <!-- Exact 238" Cabin Length Ruler (1px = 1 inch!) -->
-        <line x1="80" y1="11" x2="318" y2="11" stroke="#38bdf8" stroke-width="1"/>
-        <line x1="80" y1="7" x2="80" y2="15" stroke="#38bdf8"/><line x1="318" y1="7" x2="318" y2="15" stroke="#38bdf8"/>
-        <text x="199" y="9" text-anchor="middle" fill="#38bdf8" font-size="7.5" font-family="monospace" font-weight="700">CABIN 19'10" (238 in) · 1:1 PROPORTIONAL SCALE</text>
-        <!-- Outer Fuselage -->
-        <path d="M18,57 Q24,18 82,17 L320,17 Q358,24 374,57 Q358,90 320,97 L82,97 Q24,96 18,57 Z" fill="${c.hull}" fill-opacity="0.16" stroke="${c.livery}" stroke-width="2"/>
-        <!-- 238" x 74" Flat-Floor Cabin Deck -->
-        <rect x="80" y="20" width="238" height="74" rx="5" fill="${c.carpet}" fill-opacity="0.88"/>
+      <svg viewBox="0 0 434 132" class="w-full block select-none">
+        <!-- Exact 280" (23'4") Official Textron Cabin Length Ruler (1px = 1 inch!) -->
+        <line x1="80" y1="11" x2="360" y2="11" stroke="#38bdf8" stroke-width="1"/>
+        <line x1="80" y1="7" x2="80" y2="15" stroke="#38bdf8"/><line x1="360" y1="7" x2="360" y2="15" stroke="#38bdf8"/>
+        <text x="220" y="9" text-anchor="middle" fill="#38bdf8" font-size="7.5" font-family="monospace" font-weight="700">CABIN 23'4" (280 in) · 1:1 OFFICIAL TEXTRON SCALE</text>
+        <!-- Slab-Sided Boxy Outer Fuselage -->
+        <path d="M18,59 Q24,20 78,19 L364,19 Q400,26 416,59 Q400,92 364,99 L78,99 Q24,98 18,59 Z" fill="${c.hull}" fill-opacity="0.16" stroke="${c.livery}" stroke-width="2"/>
+        <!-- 280" x 74" Flat-Floor Box Cabin Deck -->
+        <rect x="80" y="22" width="280" height="74" rx="2" fill="${c.carpet}" fill-opacity="0.88"/>
+        <!-- 3 Under-Wing Emergency Exits (Official 408P/C Locations) -->
+        <line x1="142" y1="19" x2="164" y2="19" stroke="#ef4444" stroke-width="2.5"/>
+        <line x1="198" y1="19" x2="220" y2="19" stroke="#ef4444" stroke-width="2.5"/>
+        <line x1="170" y1="99" x2="192" y2="99" stroke="#ef4444" stroke-width="2.5"/>
         <!-- Center Aisle Line -->
-        <line x1="84" y1="57" x2="275" y2="57" stroke="${c.led}" stroke-width="1.2" stroke-dasharray="4 4" opacity="${Math.max(0.25, state.ledBright)}"/>
-        <!-- Cockpit -->
-        <g class="cursor-pointer" data-bp="cutaway"><path d="M28,57 Q34,27 78,22 L78,92 Q34,87 28,57 Z" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.5"/><text x="54" y="60" text-anchor="middle" fill="#94a3b8" font-size="6.5" font-weight="700">G1000</text></g>
+        <line x1="84" y1="59" x2="312" y2="59" stroke="${c.led}" stroke-width="1.2" stroke-dasharray="4 4" opacity="${Math.max(0.25, state.ledBright)}"/>
+        <!-- G1000 NXi Cockpit + L/R Crew Doors -->
+        <g class="cursor-pointer" data-bp="cutaway"><path d="M28,59 Q34,29 78,24 L78,94 Q34,89 28,59 Z" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.5"/><text x="54" y="61" text-anchor="middle" fill="#94a3b8" font-size="6.5" font-weight="700">G1000</text></g>
         <!-- Seats & Furniture -->
         <g class="cursor-pointer" data-bp="walkin">${seats}</g>
         ${lavBox}
-        <!-- Rear-Left 87" Cargo Door + Nested 34" Airstair -->
-        <line x1="204" y1="97" x2="297" y2="97" stroke="#f59e0b" stroke-width="2.5"/>
-        <rect x="266" y="99" width="42" height="12" rx="2.5" fill="#0f172a" stroke="#38bdf8"/>
-        <text x="287" y="107.5" text-anchor="middle" fill="#38bdf8" font-size="6.5" font-weight="700">34" STAIR</text>
-        <text x="228" y="108" text-anchor="middle" fill="#f59e0b" font-size="6" font-weight="700">87" CARGO</text>
+        <!-- Rear-Left 87"×69" Cargo Door + Nested 34" Airstair -->
+        <line x1="252" y1="99" x2="339" y2="99" stroke="#f59e0b" stroke-width="2.8"/>
+        ${!isExec ? `<rect x="82" y="101" width="44" height="11" rx="2" fill="#0f172a" stroke="#22c55e"/><text x="104" y="109" text-anchor="middle" fill="#22c55e" font-size="5.8" font-weight="700">FWD STEPS</text>` : ''}
+        <rect x="296" y="101" width="44" height="12" rx="2.5" fill="#0f172a" stroke="#38bdf8"/>
+        <text x="318" y="109.5" text-anchor="middle" fill="#38bdf8" font-size="6.5" font-weight="700">34" STAIR</text>
+        <text x="272" y="110" text-anchor="middle" fill="#f59e0b" font-size="6" font-weight="700">87" CARGO</text>
         <!-- 74" Width Ruler on Right -->
-        <line x1="380" y1="20" x2="380" y2="94" stroke="#22c55e" stroke-width="1.2"/>
-        <text x="376" y="60" text-anchor="end" fill="#22c55e" font-size="7.5" font-family="monospace" font-weight="700">74" W</text>
+        <line x1="426" y1="22" x2="426" y2="96" stroke="#22c55e" stroke-width="1.2"/>
+        <text x="422" y="62" text-anchor="end" fill="#22c55e" font-size="7.5" font-family="monospace" font-weight="700">74" W</text>
         <!-- Bottom Foot Scale Ticks -->
-        <text x="80" y="122" fill="#64748b" font-size="7" font-family="monospace">0 ft</text>
-        <text x="140" y="122" fill="#64748b" font-size="7" font-family="monospace">5 ft</text>
-        <text x="200" y="122" fill="#64748b" font-size="7" font-family="monospace">10 ft</text>
-        <text x="260" y="122" fill="#64748b" font-size="7" font-family="monospace">15 ft</text>
-        <text x="318" y="122" text-anchor="end" fill="#38bdf8" font-size="7" font-family="monospace">19'10"</text>
+        <text x="80" y="126" fill="#64748b" font-size="7" font-family="monospace">0 ft</text>
+        <text x="140" y="126" fill="#64748b" font-size="7" font-family="monospace">5 ft</text>
+        <text x="200" y="126" fill="#64748b" font-size="7" font-family="monospace">10 ft</text>
+        <text x="260" y="126" fill="#64748b" font-size="7" font-family="monospace">15 ft</text>
+        <text x="312" y="126" fill="#64748b" font-size="7" font-family="monospace">20 ft</text>
+        <text x="366" y="126" text-anchor="end" fill="#38bdf8" font-size="7" font-family="monospace">23'4"</text>
       </svg>`;
 
-    // EXACT PROPORTIONAL 74" × 71" SQUARE-OVAL CROSS-SECTION WITH 5'10" HUMAN SCALE!
+    // EXACT PROPORTIONAL 74" × 71" BOXY SQUARE CROSS-SECTION WITH LD3 CONTAINER & 5'10" HUMAN SCALE!
     const xs = document.getElementById('cabin-cross-box');
     if (xs) {
       const aisleW = isExec ? (state.execPreset === 'allaisle' ? 30 : 26) : 18;
       xs.innerHTML = `
-      <svg viewBox="0 0 260 112" class="w-full block select-none">
-        <!-- Square-Oval 74" wide x 71" tall flat-floor cross section (scale: 1.25px/in -> 92.5px W x 88.75px H) -->
-        <rect x="46" y="14" width="93" height="88" rx="18" fill="${c.wall}" fill-opacity="0.20" stroke="${c.livery}" stroke-width="2.2"/>
-        <!-- Flat Floor Line -->
-        <line x1="52" y1="100" x2="133" y2="100" stroke="${c.carpet}" stroke-width="4.5"/>
-        <!-- Ceiling LED Cove Glow -->
-        <line x1="62" y1="18" x2="123" y2="18" stroke="${c.led}" stroke-width="3" opacity="${Math.max(0.25, state.ledBright)}"/>
-        <!-- Left & Right 21" Executive Seats -->
-        <rect x="52" y="64" width="25" height="34" rx="4" fill="${c.leather}" stroke="#fff" stroke-opacity="0.4"/>
-        <rect x="108" y="64" width="25" height="34" rx="4" fill="${c.leather}" stroke="#fff" stroke-opacity="0.4"/>
-        <!-- 5'10" (70") Standing Passenger Silhouette inside 71" cabin! -->
-        <circle cx="92.5" cy="27" r="6" fill="#38bdf8" fill-opacity="0.85"/>
-        <path d="M84,48 Q92.5,35 101,48 L98,74 L95,98 L90,98 L87,74 Z" fill="#38bdf8" fill-opacity="0.55"/>
+      <svg viewBox="0 0 268 114" class="w-full block select-none">
+        <!-- True Boxy Cessna 408 Square Cross-Section: 74" W × 71" H (1.25px/in -> 92.5px × 88.75px, dead-vertical flat walls + crisp corner chamfers!) -->
+        <path d="M52,14 L132,14 L139,21 L139,96 Q139,102 133,102 L51,102 Q45,102 45,96 L45,21 Z" fill="${c.wall}" fill-opacity="0.22" stroke="${c.livery}" stroke-width="2.2"/>
+        <!-- Dashed LD3 Cargo Container Reference (61.5" W × 64" H -> 77px × 80px) showing WHY the 408 is boxy! -->
+        <rect x="53.5" y="21" width="77" height="79" rx="1" fill="none" stroke="#34d399" stroke-width="0.9" stroke-dasharray="3 2" opacity="0.55"/>
+        <text x="128" y="30" text-anchor="end" fill="#34d399" font-size="5.8" font-family="monospace" opacity="0.8">LD3</text>
+        <!-- Wall-to-Wall Flat Floor -->
+        <line x1="47" y1="100" x2="137" y2="100" stroke="${c.carpet}" stroke-width="4.5"/>
+        <!-- Dual Upper Corner Linear LED Valences -->
+        <line x1="53" y1="17" x2="64" y2="17" stroke="${c.led}" stroke-width="3" opacity="${Math.max(0.3, state.ledBright)}"/>
+        <line x1="120" y1="17" x2="131" y2="17" stroke="${c.led}" stroke-width="3" opacity="${Math.max(0.3, state.ledBright)}"/>
+        <!-- Left & Right 21" Executive Seats (flush against straight vertical walls!) -->
+        <rect x="48" y="64" width="25" height="34" rx="3" fill="${c.leather}" stroke="#fff" stroke-opacity="0.45"/>
+        <rect x="111" y="64" width="25" height="34" rx="3" fill="${c.leather}" stroke="#fff" stroke-opacity="0.45"/>
+        <!-- 5'10" (70") Standing Passenger Silhouette inside 71" flat-ceiling box! -->
+        <circle cx="92" cy="26" r="6" fill="#38bdf8" fill-opacity="0.88"/>
+        <path d="M83.5,47 Q92,34 100.5,47 L97.5,74 L94.5,98 L89.5,98 L86.5,74 Z" fill="#38bdf8" fill-opacity="0.58"/>
         <!-- Dimension Callouts -->
         <line x1="28" y1="14" x2="28" y2="102" stroke="#38bdf8" stroke-width="1.2"/>
         <text x="24" y="61" text-anchor="end" fill="#38bdf8" font-size="8" font-family="monospace" font-weight="700">71"</text>
-        <text x="92.5" y="10" text-anchor="middle" fill="#22c55e" font-size="8" font-family="monospace" font-weight="700">74" (6'2") WIDTH</text>
-        <!-- Real Comparison Readout -->
+        <text x="92" y="10" text-anchor="middle" fill="#22c55e" font-size="8" font-family="monospace" font-weight="700">74" BOXY SQUARE</text>
+        <!-- Verified Textron Spec Readout -->
         <g font-family="Inter,sans-serif" font-size="9" fill="#cbd5e1">
-          <text x="152" y="26" fill="#eef3fa" font-weight="700">True 408 Cross-Section</text>
-          <text x="152" y="42">• Flat floor: <tspan fill="#38bdf8" font-weight="700">5'11" (71")</tspan></text>
-          <text x="152" y="56">• Cabin width: <tspan fill="#22c55e" font-weight="700">6'2" (74")</tspan></text>
-          <text x="152" y="70">• Center aisle: <tspan fill="#f59e0b" font-weight="700">${aisleW} in</tspan></text>
-          <text x="152" y="84">• Volume: <tspan fill="#eef3fa" font-weight="700">628 cu ft</tspan></text>
-          <text x="152" y="98" fill="#94a3b8" font-size="8">5'10" pax stands upright</text>
+          <text x="150" y="24" fill="#eef3fa" font-weight="700">Official 408 Box Section</text>
+          <text x="150" y="39">• Flat ceiling: <tspan fill="#38bdf8" font-weight="700">5'11" (71")</tspan></text>
+          <text x="150" y="53">• Flat walls: <tspan fill="#22c55e" font-weight="700">6'2" (74" / 77" F)</tspan></text>
+          <text x="150" y="67">• Length: <tspan fill="#38bdf8" font-weight="700">23'4" (280 in)</tspan></text>
+          <text x="150" y="81">• Volume: <tspan fill="#eef3fa" font-weight="700">850 ft³ (884 F)</tspan></text>
+          <text x="150" y="95">• Aisle: <tspan fill="#f59e0b" font-weight="700">${aisleW}"</tspan> · <tspan fill="#34d399">3× LD3 box</tspan></text>
+          <text x="150" y="108" fill="#94a3b8" font-size="7.5">Unpressurized · O₂ &gt; 12.5k ft</text>
         </g>
       </svg>`;
     }
